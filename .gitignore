@@ -1,0 +1,36 @@
+# Local virtual environment created before the project was reorganized
+VIAM-hack-2026/
+
+# Common virtual-environment names
+.venv/
+venv/
+
+# Credentials for a future Viam connection
+.env
+
+# Downloaded MediaPipe model; setup instructions fetch it locally
+face_landmarker.task
+
+# Generated files
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Per-user gaze calibration (meaningless for anyone but the person who ran it)
+gaze_calibration.json
+webcam_gaze_calibration.json
+
+# Taught return/serve poses belong to this particular robot setup
+arm-control/home_pose.json
+arm-control/serve_pose.json
+
+# Test recordings
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# YOLO training data, runs, and weights (share best.pt out of band)
+arm-control/dataset/
+arm-control/runs/
+*.pt
