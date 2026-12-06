@@ -95,14 +95,14 @@ the user: two cameras, one looking out at the room and one looking back at
 the person. The webcam turns your gaze into coordinates on that screen, those
 coordinates get matched against the objects detected in the feed, the object
 you are looking at is highlighted, and the arm acts on it. The live feed is
-the whole interface — it is how someone who cannot move reaches into the
+the whole interface. It is how someone who cannot move reaches into the
 room. Two rules came with it: do not make the user move their eyes or head
 much, because the people this is for often cannot, and keep head gestures as
 an option for those who have some movement, never a requirement.
 
 Two problems I raised in that first conversation ended up shaping the code.
 The camera rides the arm, so the target has to be committed the instant it is
-chosen — once the arm moves, the view you picked from is gone. And the
+chosen. Once the arm moves, the view you picked from is gone. And the
 gripper needs a position in the room, not a rectangle on a screen, so the
 pixels inside the detection box have to become a 3D location through the
 depth data. Work backwards from what the arm needs, and make the gaze
@@ -123,7 +123,7 @@ smoothing on the resulting dot. That program is what the calibration in this
 repo grew out of. She also owned perception and the machine itself:
 labelled the image dataset and trained the detector the arm picks from (the
 `blockcanbox` model, served through Viam's TFLite runtime), then moved the
-whole stack onto it, and she configured the machine — camera, vision
+whole stack onto it, and she configured the machine: camera, vision
 services, and the saved arm poses the demo returns to. When the depth data
 came back as a cloud of shrapnel rather than objects, she made it usable:
 cropping the point cloud to the table volume, filtering outliers
@@ -137,8 +137,8 @@ selection on a frozen camera snapshot, rotating a wrist joint to calibrate
 against the laptop and returning the arm to its pose afterwards, then
 hit-testing the gaze against detection boxes with a margin at their edges.
 `pick_cup.py` went from a detection box to that object's 3D segment and
-picked it in deliberate stages — a hover stage you had to watch and approve
-before a grab stage was allowed — and documented that `objects-3d` must be
+picked it in deliberate stages: a hover stage you had to watch and approve
+before a grab stage was allowed. She also documented that `objects-3d` must be
 wired to the same detector or the labels will not correspond.
 `tutorial_phase5_pick.py` adapted Viam's perception-guided pick-and-place
 sequence to this machine: observe from one repeatable wrist pose, get 3D
@@ -154,7 +154,7 @@ into objects, and it was her call to cut the post-pick menu down to two
 actions, which is what the demo does. Much more of this happened on
 her laptop in runs that were never committed.
 
-### [@rwezzy](https://github.com/rwezzy) — me
+### [@rwezzy](https://github.com/rwezzy) (me)
 
 **Concept and interaction design**
 
@@ -163,7 +163,7 @@ her laptop in runs that were never committed.
   on Viam, the scene streamed to a laptop, the laptop's webcam reading the
   user's gaze as coordinates on that screen, those coordinates matched
   against the objects detected in the feed, and the arm acting on whichever
-  object is being looked at — with minimal eye and head movement demanded of
+  object is being looked at, with minimal eye and head movement demanded of
   the user, and head gestures an option rather than a requirement.
 - Proposed locking the object from a frozen frame. The image and its boxes
   come from a single capture, so what the arm commits to is exactly what the
@@ -200,8 +200,8 @@ her laptop in runs that were never committed.
   in the webcam frame stops dragging the cursor, with head-pose terms
   alongside so the fit can tell a turned head from a moved eye.
 - Specified nine targets with the head still, then eight directional stages
-  of two targets each — the midpoint toward that side and the corner or edge
-  — so the
+  of two targets each (the midpoint toward that side and the corner or edge),
+  so the
   regions that tracked worst (the diagonals between the center and the
   corners) are measured directly.
 - Insisted the head turns be *subtle*: nobody looking at the left of a screen
@@ -233,8 +233,8 @@ her laptop in runs that were never committed.
   one bad frame cannot send it to a plausible but wrong height.
 - The gripper must read fully open before the descent, the arm must be
   measurably stopped at the grasp pose (within 5 mm and 2 degrees) before the
-  jaws close, and the jaws must stop short of the commanded position — the
-  evidence that something is between them — before anything is lifted.
+  jaws close, and the jaws must stop short of the commanded position, which is the
+  evidence that something is between them, before anything is lifted.
 - Called for the gripper to close until it actually grips, and for the
   closing width to suit the object so a paper cup is not crushed.
 - Specified the return-to-rest behaviour: after a pick the arm comes back to
